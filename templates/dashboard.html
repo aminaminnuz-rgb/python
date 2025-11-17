@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Your Tasks</h3>
+<a href="/add" class="btn btn-primary mb-3">Add New Task</a>
+<table class="table table-bordered">
+<tr><th>Task</th><th>Status</th><th>Action</th></tr>
+{% for task in tasks %}
+<tr>
+    <td>{{ task.title }}</td>
+    <td>{% if task.completed %}<span class="badge bg-success">Completed</span>{% else %}<span class="badge bg-warning">Pending</span>{% endif %}</td>
+    <td>
+        {% if not task.completed %}
+        <a href="/complete/{{ loop.index0 }}" class="btn btn-success btn-sm">Complete</a>
+        {% endif %}
+        <a href="/delete/{{ loop.index0 }}" class="btn btn-danger btn-sm">Delete</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}
